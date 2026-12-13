@@ -115,4 +115,4 @@ history = pd.DataFrame({
 history_path = f'history_{len(train_dataset)}.csv'
 history.to_csv(history_path, index=False)
 print(f"Training time: {training_time:.2f} seconds")
-print(f"Training time: {training_time / 60:.2f} minutes")
+print(f"Training time: {training_time / 60:.2f} minutes") 

@@ -37,7 +37,7 @@ groups = filtered_pairs["english"]
 splitter = GroupShuffleSplit(
     n_splits=1,
     test_size=0.2,
-    random_state=config["seed"]
+    random_state=42
 )
 
 train_idx, temp_idx = next(
@@ -51,7 +51,7 @@ temp_data = filtered_pairs.iloc[temp_idx].copy().reset_index(drop=True)
 # Перемешивание и ограничение Train
 shuffled = train_data.sample(
     frac=1,
-    random_state=config["seed"]
+    random_state=42
 ).reset_index(drop=True)
 
 train_data = shuffled.iloc[:train_limit].copy().reset_index(drop=True)
@@ -63,7 +63,7 @@ temp_groups = temp_data["english"]
 val_test_splitter = GroupShuffleSplit(
     n_splits=1,
     test_size=0.5,
-    random_state=config["seed"]
+    random_state=42
 )
 
 val_idx, test_idx = next(
@@ -127,3 +127,4 @@ def encode(text, stoi):
 
     token_ids.append(stoi["<EOS>"])
     return token_ids
+

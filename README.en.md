@@ -32,7 +32,7 @@ At inference, the decoder starts with `<SOS>` and feeds its highest-scoring toke
 
 The verified corpus is the ManyThings English–Russian export from Tatoeba, dated 2026-02-13. The data notes include its hash and attribution requirements. [Corpus and attribution](data/README.md)
 
-## Experiment setup
+## My experiment
 
 Each model was trained from scratch with the same settings. The training time is the recorded loop time, including epoch validation, on an **NVIDIA GeForce RTX 2070 (8 GB)**.
 
@@ -52,7 +52,11 @@ Five epochs give every run the same number of passes over its own subset. **The 
 
 ## Results
 
-All five saved checkpoints were reevaluated with the corrected detokenization and the same sampled test pairs. SacreBLEU 2.6.0 was used with default corpus BLEU and chrF settings, one reference per pair. The reevaluated scores matched the recorded scores at full CSV precision. The CSVs from both rounds are preserved. [Original results](reports/original) · [Reevaluated results](reports/detokenized)
+I trained five models, recording per-epoch losses, training times, BLEU and chrF. Each evaluation used the same 1,000 test pairs and one reference per pair.
+
+### Additional verification by Codex
+
+Codex reevaluated all five checkpoints using SacreBLEU 2.6.0 with default corpus BLEU and chrF settings. The scores matched my original results at full CSV precision. The figures use my logs and the verification scores. [Original results](reports/original) · [Reevaluated results](reports/detokenized)
 
 | Training pairs | Optimizer updates | Train loss | Validation loss | BLEU | chrF | Minutes |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -114,14 +118,13 @@ python src/predict.py
 python src/evaluate.py
 ```
 
-Training starts from scratch and writes `model_<train_size>.pt` and `history_<train_size>.csv`. Prediction and evaluation load the checkpoint matching the current train size. If you already have the matching weights, run the last two commands directly. Evaluation writes `result_detokenized_<train_size>.csv` in the root. The reports retain the historical results and the verified reevaluation. Restore `train_limit: null` for the full experiment.
+Training starts from scratch and writes `model_<train_size>.pt` and `history_<train_size>.csv`. If matching weights are available, run the last two commands directly. `src/predict.py` prints eight examples, including when imported by `src/evaluate.py`. Evaluation writes `result_<train_size>.csv` in the root. Restore `train_limit: null` for the full experiment. The split and shuffle in `src/data.py` use `random_state=42`. Evaluation samples the 1,000 test pairs using `seed` from the configuration.
 
-To check tensor shapes and loss computation or rebuild the figures:
+Run both checks for tensor shapes and loss computation.
 
 ```powershell
 python src/test_model.py
 python src/test_dataset.py
-python plot_results.py
 ```
 
 ## Project layout
@@ -145,7 +148,6 @@ reports/
   history/               Original train and validation loss by epoch
   training_times.csv     Recorded training durations
   figures/               Five PNG figures generated from CSVs
-plot_results.py          Figure regeneration
 ```
 
 ## Limitations and follow-up

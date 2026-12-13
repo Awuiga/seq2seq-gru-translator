@@ -64,13 +64,11 @@ def translate(text):
     text = re.sub(r"\s+([.,!?;:])", r"\1", text)
     return text
 
-
-if __name__ == "__main__":
-    print(translate("Hello my friend"))
-    print(translate("I love you"))
-    print(translate("How are you?"))
-    print(translate("I want to go home"))
-    print(translate("The weather is beautiful today"))
-    print(translate("I am learning deep learning"))
-    print(translate("My brother bought a new car yesterday"))
-    print(translate("I don't know what you are talking about"))
+print(translate("Hello my friend"))
+print(translate("I love you"))
+print(translate("How are you?"))
+print(translate("I want to go home"))
+print(translate("The weather is beautiful today"))
+print(translate("I am learning deep learning"))
+print(translate("My brother bought a new car yesterday"))
+print(translate("I don't know what you are talking about"))

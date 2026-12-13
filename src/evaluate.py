@@ -9,7 +9,7 @@ references = []
 eval_limit = config['eval_limit']
 seed = config['seed']
 
-for _, row in test_data.sample(n = eval_limit, random_state = seed).iterrows():
+for index, row in test_data.sample(n = eval_limit, random_state = seed).iterrows():
     predictions.append(translate(row['english']))
     references.append(row['russian'])
 
@@ -26,7 +26,7 @@ results = pd.DataFrame({
     'chrf': [chrf_score]
 })
 
-results_path = f'result_detokenized_{len(train_data)}.csv'
+results_path = f'result_{len(train_data)}.csv'
 results.to_csv(results_path, index = False)
 
 print(f"BLEU: {bleu_score:.2f}")
